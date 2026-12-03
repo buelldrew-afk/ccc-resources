@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="media/brand/favicon.png">
+<title>Top 30 · Recommended Resources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Styled to match the new Cool Community Church website (brand colors and type from the Feb 2025 brand guidelines).
+   Layout: a navy banner, the "How We Choose" statement, a sticky section index, then a list of entries per section. */
+:root {
+  --navy: #202D50;
+  --steel: #436A8B;
+  --blue: #1C75BC;
+  --paper: #F6F7F9;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --fg: #1B2235;
+  --muted: #5C5C5C;
+  --rule: #E4E6EA;
+  --accent: #1C75BC;
+  --accent-soft: #EEF4FB;
+  --pick: #7A5A12;
+  --pick-soft: #F6EEDB;
+  --grace: #1C75BC;
+  --grace-soft: #E6F0FA;
+  --ok: #436A8B;
+  --ok-soft: #E8EEF3;
+  --challies: #7A3B52;
+  --challies-soft: #F3E6EB;
+  --font: "Avenir Next", "Avenir", "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-size: 17px; line-height: 1.65;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: var(--blue); }
+a:hover { color: var(--navy); }
+.wrap {
+  max-width: 800px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+header.top { background: linear-gradient(160deg, var(--steel), var(--navy)); color: #fff; padding-block: 56px 44px; }
+header.top h1 { color: #fff; }
+header.top .eyebrow { color: #D6DCE6; }
+header.top .lede { color: #fff; opacity: .95; font-size: 1.15rem; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--steel); margin: 0 0 10px; }
+h1, h2, h3 { color: var(--navy); font-weight: 800; }
+h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.12; letter-spacing: -.01em; margin: 0 0 12px; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 60ch; }
+.draft { display: inline-block; margin-top: 18px; font-size: 13px; font-weight: 700; color: #5C4400; background: #FFF4D6; padding: 4px 12px; border-radius: 999px; }
+
+h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+h3 { font-size: 19px; line-height: 1.3; margin: 0 0 4px; }
+p { margin: 0; }
+.prose { display: grid; gap: 14px; max-width: 65ch; }
+
+section.statement { padding-block: 44px; display: grid; gap: 24px; }
+.standards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.standards li { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; min-width: 0; }
+.standards strong { display: block; font-size: 15.5px; color: var(--navy); margin-bottom: 2px; }
+.standards span { color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+.tiers { display: grid; gap: 10px; }
+.tier { display: grid; grid-template-columns: 13.5em 1fr; gap: 12px; align-items: baseline; }
+.tier p { color: var(--muted); font-size: 15.5px; min-width: 0; }
+.ask { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px 22px; display: grid; gap: 8px; }
+.ask p { font-size: 16px; }
+
+.chip { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.chip.pick { color: var(--pick); background: var(--pick-soft); }
+.chip.grace { color: var(--grace); background: var(--grace-soft); }
+.chip.ok { color: var(--ok); background: var(--ok-soft); }
+.chip.challies { color: var(--challies); background: var(--challies-soft); }
+
+nav.index {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--paper); border-block: 1px solid var(--rule);
+}
+nav.index .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; }
+nav.index a {
+  flex: none; font-size: 14px; font-weight: 700; color: var(--navy); text-decoration: none;
+  padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--surface);
+}
+nav.index a:hover, nav.index a:focus-visible { color: #fff; background: var(--blue); border-color: var(--blue); outline: none; }
+
+main { padding-block: 12px 64px; }
+section.group { padding-top: 40px; scroll-margin-top: 70px; }
+.group-intro { color: var(--muted); font-size: 15.5px; max-width: 62ch; margin-bottom: 8px; }
+ul.items { list-style: none; padding: 0; margin: 14px 0 0; border-top: 2px solid var(--navy); }
+ul.items li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.item-main { min-width: 0; }
+.t { font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--navy); }
+.a { color: var(--steel); font-size: 15px; font-weight: 600; }
+.n { font-size: 15px; margin-top: 4px; }
+.n q { font-style: italic; }
+.item-side { padding-top: 3px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+
+footer { border-top: 1px solid var(--rule); padding-block: 24px 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  header.top { padding-block: 40px 32px; }
+  .tier { grid-template-columns: 1fr; gap: 4px; }
+  ul.items li { grid-template-columns: 1fr; }
+  .item-side { padding-top: 4px; flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.review-thoughts p { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink, #1d2733); }
+.review-thoughts .lbl { font-weight: 700; color: var(--navy); }
+details.bigidea { margin-top: 8px; font-size: 15px; }
+details.bigidea summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+details.bigidea p { margin: 6px 0 0; color: var(--muted); line-height: 1.5; }
+.facts { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.onsite { margin-top: 8px; font-size: 14.5px; font-weight: 700; }
+.reading-intro { margin: 18px 0 4px; font-size: 16px; line-height: 1.55; }
+.draft-note { margin-top: 6px; padding: 8px 10px; background: #FFF6D6; border: 1px solid #E8D27A; border-radius: 8px; font-size: 15px; }
+.draft-note strong { color: #7A5B00; }
+.back { margin: 0 0 14px; font-size: 14px; font-weight: 600; }
+.back a { color: #fff; text-decoration: none; opacity: .9; }
+.back a:hover { opacity: 1; text-decoration: underline; }
+.feedback a, ul.items .t a { color: var(--accent); }
+ul.items .t a { text-decoration: none; }
+ul.items .t a:hover { text-decoration: underline; }
+.feedback { margin-top: 48px; background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: var(--radius); padding: 20px 22px; display: grid; gap: 8px; }
+.feedback p { font-size: 16px; }
+/* Church site header and footer */
+.wide { max-width: 1120px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+.site-header { background: #fff; border-bottom: 1px solid var(--rule); }
+.site-header .wide { display: flex; align-items: center; gap: 20px; min-height: 72px; }
+.brand img { height: 56px; width: auto; display: block; }
+.site-nav { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.site-nav a { text-decoration: none; color: var(--fg); font-weight: 600; font-size: .98rem; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--blue); }
+.btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; background: var(--blue); color: #fff !important; line-height: 1.2; }
+.btn:hover { background: var(--navy); }
+.site-footer { background: var(--navy); color: #D6DCE6; padding: 56px 0 32px; font-size: .97rem; border: 0; margin: 0; }
+.site-footer a { color: #fff; }
+.site-footer h3 { color: #fff; font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
+.site-footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.site-footer .logo { width: 120px; height: auto; margin-bottom: 16px; display: block; }
+.site-footer .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.15); font-size: .85rem; color: #A7A9AC; }
+.site-header { position: relative; z-index: 20; }
+.site-nav { gap: 22px; white-space: nowrap; }
+.site-nav .btn { padding: 10px 18px; }
+.menu-toggle { display: none; margin-left: auto; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--navy); }
+.menu-toggle svg { width: 28px; height: 28px; display: block; }
+@media (max-width: 900px) {
+  .menu-toggle { display: block; }
+  .site-nav { display: none; position: absolute; left: 0; right: 0; top: 72px; flex-direction: column; align-items: stretch; gap: 0;
+              background: #fff; border-bottom: 1px solid var(--rule); padding: 8px 16px 16px; box-shadow: 0 12px 24px rgba(20,28,50,.12); }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: 12px 4px; border-bottom: 1px solid #EEF0F3; }
+  .site-nav .btn { margin-top: 10px; text-align: center; border-bottom: 0; }
+}
+/* The resource menu: brand text and the Ministries drop-down */
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand span { color: var(--navy); font-weight: 800; font-size: .95rem; line-height: 1.15; letter-spacing: .01em; border-left: 1.5px solid var(--rule); padding-left: 12px; }
+.site-nav a[aria-current="page"], .dd.here > .dd-btn { color: var(--blue); }
+.dd { position: relative; }
+.dd-btn { font: inherit; font-weight: 600; font-size: .98rem; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.dd-btn svg { width: 16px; height: 16px; transition: transform .15s; }
+.dd-btn:hover { color: var(--blue); }
+.dd-menu { display: none; position: absolute; top: calc(100% + 14px); left: -16px; min-width: 300px; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 16px 32px rgba(20,28,50,.14); padding: 8px; z-index: 30; }
+.dd-menu a { display: block; padding: 9px 12px; border-radius: 6px; font-size: .95rem; }
+.dd-menu a:hover { background: var(--paper); }
+.dd.open .dd-menu { display: block; }
+/* The Browse panel spans the header, with ministries on the left and topics on the right */
+.site-header .wide { position: relative; }
+.dd-mega { position: static; }
+.dd-mega .dd-menu { left: auto; right: 0; top: 100%; width: min(860px, calc(100% - 32px)); padding: 20px 24px; gap: 32px; }
+.dd-mega.open .dd-menu { display: grid; grid-template-columns: 1fr 2fr; }
+.mega-col h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--steel); margin: 0 0 8px; padding: 0 12px; }
+.topic-links { columns: 2; column-gap: 8px; }
+.topic-links a { break-inside: avoid; }
+.dd-menu { white-space: normal; }
+.mega-col h3.mega-sub { margin-top: 14px; }
+.mega-col a.all {color: var(--blue); font-weight: 700; margin-top: 6px; }
+.site-nav a.out { color: #5B6474; font-weight: 600; }
+.site-nav a.out:hover { color: var(--blue); }
+.see-new { margin: 10px 0 0; font-size: .95rem; }
+.see-new a { color: var(--blue); font-weight: 700; text-decoration: none; }
+.dd.open .dd-btn svg { transform: rotate(180deg); }
+@media (hover: hover) and (min-width: 901px) {
+  .dd:hover .dd-menu, .dd:focus-within .dd-menu { display: block; }
+  .dd-mega:hover .dd-menu, .dd-mega:focus-within .dd-menu { display: grid; grid-template-columns: 1fr 2fr; }
+  .dd::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; }
+}
+@media (max-width: 900px) {
+  .dd { border-bottom: 1px solid #EEF0F3; }
+  .dd-btn { width: 100%; justify-content: space-between; padding: 12px 4px; }
+  .dd-menu, .dd-mega .dd-menu { position: static; box-shadow: none; border: 0; padding: 0 0 8px 12px; min-width: 0; width: auto; }
+  .dd-mega.open .dd-menu { display: block; }
+  .mega-col h3 { padding: 10px 4px 4px; }
+  .topic-links { columns: 1; }
+  .dd-menu a { padding: 9px 4px; border-bottom: 0; }
+}
+@media (max-width: 560px) { .brand img { height: 46px; } .brand span { font-size: .85rem; } }
+/* Short note in place of the full statement */
+.choose-note { margin: 24px 0 0; padding: 14px 18px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); font-size: 15.5px; color: var(--muted); }
+.choose-note a { font-weight: 700; white-space: nowrap; }
+/* Home (Online Resources): the rest of the site, and the algorithm note */
+.home-intro { padding-top: 28px; display: grid; gap: 18px; }
+.site-guide h2, .born-again h2 { font-size: 1.25rem; margin: 0 0 6px; color: var(--navy); }
+.site-guide > p { margin: 0 0 12px; color: var(--muted); }
+.guide-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.guide-tiles a { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1.5px solid var(--rule); border-top: 4px solid var(--blue); border-radius: var(--radius); padding: 12px 14px; text-decoration: none; color: var(--fg); box-shadow: 0 1px 3px rgba(20,40,70,.08); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.guide-tiles a:hover, .guide-tiles a:focus-visible { border-color: var(--blue); box-shadow: 0 4px 12px rgba(20,40,70,.14); transform: translateY(-1px); }
+.guide-tiles strong { display: block; color: var(--navy); }
+.guide-tiles span { font-size: 14px; color: var(--muted); }
+.guide-tiles em { margin-top: auto; padding-top: 6px; font-style: normal; font-size: 14px; font-weight: 700; color: var(--blue); }
+@media (max-width: 560px) { .guide-tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .guide-tiles span { display: none; } .guide-tiles a { padding: 10px 12px; font-size: 15px; } .guide-tiles em { padding-top: 2px; } }
+.born-again { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--blue); border-radius: var(--radius); padding: 18px 22px; }
+.born-again p { margin: 0; max-width: 70ch; }
+/* Search and filters */
+.finder { padding-top: 20px; }
+.find { width: 100%; font: inherit; font-size: 16px; padding: 11px 16px; border: 1.5px solid var(--rule); border-radius: 999px; background: #fff; color: var(--fg); }
+.find:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--accent-soft); }
+.fchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.fchip { font: inherit; font-size: 13.5px; font-weight: 700; color: var(--navy); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.fchip:hover { border-color: var(--blue); }
+.fchip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.fcount { margin-top: 8px; font-size: 14px; color: var(--muted); min-height: 1.4em; }
+.hidden { display: none !important; }
+/* Entries: cover, link, tags */
+ul.items li.entry { grid-template-columns: 56px 1fr auto; gap: 4px 16px; }
+ul.items li.entry.no-cover { grid-template-columns: 1fr auto; }
+.cover { width: 56px; height: 84px; object-fit: cover; border-radius: 4px; box-shadow: 0 3px 8px rgba(20,28,50,.18); background: var(--paper); }
+.cover.blank { background: linear-gradient(160deg, #DDE3EA, #B9C6D3); box-shadow: none; }
+.get { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 700; text-decoration: none; }
+.get:hover { text-decoration: underline; }
+.study { margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--steel); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag { font-size: 12px; font-weight: 700; color: var(--steel); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 8px; }
+.found { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+.chip.start { color: #fff; background: var(--navy); }
+.chip.new { color: #fff; background: #2E8540; }
+@media (max-width: 560px) {
+  ul.items li.entry { grid-template-columns: 48px 1fr; }
+  ul.items li.entry .item-side { grid-column: 2; }
+  ul.items li.entry.no-cover { grid-template-columns: 1fr; }
+  ul.items li.entry.no-cover .item-side { grid-column: 1; }
+  .cover { width: 48px; height: 72px; }
+}
+/* Online Resources: cards with artwork, a format badge, and app buttons */
+ul.items:has(> li.card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; border-top: 0; }
+ul.items li.entry.card { grid-template-columns: 72px 1fr; gap: 4px 16px; padding: 18px; border: 1px solid var(--rule); border-radius: 14px;
+                         background: #fff; box-shadow: 0 2px 10px rgba(20,28,50,.06); position: relative; align-content: start; }
+ul.items li.entry.card .item-side { position: absolute; top: 14px; right: 14px; padding: 0; }
+.art { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; box-shadow: 0 4px 12px rgba(20,28,50,.16); background: #fff; }
+.art.blank { display: grid; place-items: center; background: linear-gradient(160deg, var(--steel), var(--navy)); color: #fff; font-size: 36px; font-weight: 800; }
+.fmt { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 4px; }
+.fmt svg { width: 15px; height: 15px; }
+.fmt-podcast { color: #7A3FB0; } .fmt-youtube { color: #C4302B; } .fmt-website { color: var(--blue); }
+.fmt-sermons { color: #2E7D5B; } .fmt-app { color: #B26A00; }
+li.card .t { font-size: 1.1rem; }
+li.card .n p { margin: 6px 0 0; }
+.differ { margin-top: 10px; padding: 9px 12px; background: var(--paper); border-radius: 8px; font-size: 14px; color: var(--muted); }
+.differ p { margin: 0; }
+.differ-btn { margin-top: 4px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--blue); cursor: pointer; }
+.differ-btn::after { content: " ›"; }
+.differ-btn:hover { text-decoration: underline; }
+.differ-pop { display: none; }
+.differ-pop:popover-open, .differ-pop.open { display: block; position: fixed; inset: 0; margin: auto; height: fit-content; width: min(440px, calc(100% - 32px));
+  border: 0; border-radius: 14px; padding: 24px; background: #fff; color: var(--fg); box-shadow: 0 24px 60px rgba(20,28,50,.35); z-index: 100; }
+.differ-pop::backdrop { background: rgba(20,28,50,.45); }
+.differ-pop h3 { margin: 0 0 10px; font-size: 1.15rem; color: var(--navy); }
+.differ-pop p { margin: 0 0 18px; line-height: 1.55; }
+.differ-close { font: inherit; font-weight: 700; padding: 9px 18px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; cursor: pointer; }
+.gos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.go { font-size: 13px; font-weight: 700; line-height: 1; padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--rule);
+      color: var(--navy); background: #fff; text-decoration: none; white-space: nowrap; }
+.go:hover { border-color: var(--blue); color: var(--blue); }
+.gos .go:first-child { background: var(--navy); border-color: var(--navy); color: #fff; }
+.gos .go:first-child:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.gos .go.go-site { border-color: transparent; background: none; padding-inline: 6px; color: var(--blue); }
+.gos .go.go-site:hover { text-decoration: underline; }
+@media (max-width: 560px) {
+  ul.items:has(> li.card) { grid-template-columns: 1fr; }
+  ul.items li.entry.card { grid-template-columns: 64px 1fr; gap: 4px 14px; padding: 16px; }
+  ul.items li.entry.card .item-side { grid-column: auto; }
+  .art { width: 64px; height: 64px; border-radius: 12px; }
+}
+/* Home page */
+.results { list-style: none; padding: 0; margin: 10px 0 0; }
+.results li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.results a { font-weight: 700; text-decoration: none; }
+.results .where { font-size: 14px; color: var(--muted); }
+.topic-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.topic-grid a { font-size: 14.5px; font-weight: 700; text-decoration: none; color: var(--navy); background: var(--paper); border: 1.5px solid var(--rule); border-radius: 999px; padding: 6px 14px; }
+.topic-grid a:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+</style>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wide">
+    <a class="brand" href="./" aria-label="Recommended Resources home"><img src="media/brand/logo.png" alt="Cool Community Church" width="75" height="56"><span>Recommended<br>Resources</span></a>
+    <button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <div class="dd dd-mega here">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-browse">Browse<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" id="dd-browse">
+          <div class="mega-col">
+            <h3>By Ministry</h3>
+            <a href="marriage-family.html">Marriage &amp; Family</a>
+            <a href="small-groups.html">Small Groups &amp; Adult Bible Study</a>
+            <a href="childrens-ministry.html">Children's Ministry</a>
+            <a href="youth-ministry.html">Youth Ministry</a>
+            <a href="mens-womens-ministry.html">Men's &amp; Women's Ministry</a>
+            <a href="personal-growth-counseling.html">Personal Growth &amp; Counseling</a>
+            <a href="elders-leaders.html">Elders &amp; Leaders</a>
+            <h3 class="mega-sub">Pastor Drew&rsquo;s Reading</h3>
+            <a href="top-30.html" aria-current="page">Top 30 books</a>
+            <a href="reviews.html">Book reviews</a>
+            <a class="all" href="books.html">All books &amp; studies, search, and what&rsquo;s new →</a>
+          </div>
+          <div class="mega-col mega-topics">
+            <h3>By Topic</h3>
+            <div class="topic-links">
+              <a href="topics.html#grief">Grief &amp; Suffering</a>
+              <a href="topics.html#anxiety">Anxiety, Fear &amp; Depression</a>
+              <a href="topics.html#conflict">Anger, Conflict &amp; Forgiveness</a>
+              <a href="topics.html#addiction">Addiction &amp; Sexual Sin</a>
+              <a href="topics.html#marriage">Marriage</a>
+              <a href="topics.html#hard-seasons">Marriage &amp; Family in Hard Seasons</a>
+              <a href="topics.html#parenting">Parenting</a>
+              <a href="topics.html#family-worship">Family Worship &amp; Reading Together</a>
+              <a href="topics.html#identity">Men, Women, Sexuality &amp; Identity</a>
+              <a href="topics.html#adoption">Adoption &amp; Foster Care</a>
+              <a href="topics.html#doubt">Doubt, Worldview &amp; Defending the Faith</a>
+              <a href="topics.html#knowing-god">Knowing God &amp; the Gospel</a>
+              <a href="topics.html#growth">Growing in Christ</a>
+              <a href="topics.html#prayer">Prayer &amp; Daily Devotions</a>
+              <a href="topics.html#evangelism">Evangelism &amp; Missions</a>
+              <a href="topics.html#church">The Church</a>
+              <a href="topics.html#helping">Helping Others</a>
+              <a href="topics.html#money">Money &amp; Possessions</a>
+              <a href="topics.html#history">Church History &amp; Biography</a>
+            </div>
+            <a class="all" href="topics.html">All topics on one page →</a>
+          </div>
+        </div>
+      </div>
+      <a href="./">Online Resources</a>
+      <a href="how-we-choose.html">How We Choose</a>
+      <a class="out" href="https://coolcommunitychurch.github.io/coolchurch-website/index.html">Church website <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<header class="top">
+  <div class="wrap">
+    <p class="back"><a href="books.html">← All books &amp; studies</a></p>
+    <p class="eyebrow">Cool Community Church · Recommended Resources</p>
+    <h1>Pastor Drew&rsquo;s Top 30</h1>
+    <p class="lede">Thirty books every Christian would be helped by reading.</p>  </div>
+</header>
+
+<div class="wrap">
+  <p class="reading-intro">Pastor Drew&rsquo;s Top 30 are books he believes will be a tremendous help to any Christian who takes the time to read them, gathered under five headings: Theology, Christian Living, Biographies, Family, and Fiction. As George MacDonald wrote, &ldquo;A library cannot be made all at once.&rdquo; Start with one.</p>
+</div>
+
+<nav class="index" aria-label="Categories">
+  <div class="wrap">
+    <a href="#theology">Theology</a>
+    <a href="#christian-living">Christian Living</a>
+    <a href="#biographies">Biographies</a>
+    <a href="#family-parenting-marriage">Family</a>
+    <a href="#fiction">Fiction</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="group" id="theology">
+    <h2>Theology</h2>
+    <ul class="items">
+      <li class="entry"><img class="cover" src="media/covers/evangelism-and-the-sovereignty-of-god.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">1. Evangelism and the Sovereignty of God</div><div class="a">J. I. Packer</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> One of the recurring questions that I receive from good Christian people is, &quot;How can God be sovereign over all things and I still be held responsible for my choices?&quot; It&#x27;s a question that goes right to the heart of reformed theology and the doctrine of God. For more than 20 years, this book has been my go-to resource to help people answer that question. If you have ever struggled with the doctrines of grace, election, or Calvinism, you owe it to yourself to read this book.</p></div><div class=facts>Audience: General · Length: 122 Pages</div><details class="bigidea"><summary>The big idea</summary><p>If God is in control of everything, can Christians sit back and not bother to evangelize? Or does active evangelism imply that God is not really sovereign at all? J. I. Packer shows how both of these attitudes are false. In a careful review of the biblical evidence, he shows how a right understanding of God&#x27;s sovereignty is not so much a barrier to evangelism as an incentive and powerful support for it. With over 100,000 copies in print, Evangelism and the Sovereignty of God is truly a classic that should be read by every Christian.</p></details><div class="onsite"><a href="small-groups.html#evangelism">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=Evangelism+and+the+Sovereignty+of+God+J.+I.+Packer" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/rejoice-and-tremble.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">2. Rejoice and Tremble</div><div class="a">Michael Reeves</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> I have made it a point to read everything that Michael Reeves writes. He&#x27;s just that good and I believe that this is one of his best books! Rejoice and Tremble is about a concept that far too many Christians are unfamiliar with, the fear of the Lord.</p></div><div class=facts>Audience: General · Length: 192 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Fear is one of the strongest human emotions―and one that often baffles Christians. In the Bible the picture can seem equally confusing: Is fear a good thing or a bad thing? And what does it mean to “fear the Lord”? In Rejoice and Tremble, Michael Reeves clears the clouds of confusion and shows that the fear of the Lord is not a negative thing at all, but an intensely delighted wondering at God, our Creator and Redeemer.</p></details><div class="onsite"><a href="small-groups.html#knowing-god">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.gracebooks.com/rejoice-and-tremble-the-surprising-good-news-of-th.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/delighting-in-the-trinity.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">3. Delighting in the Trinity</div><div class="a">Michael Reeves</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> I grew up in a Christian home, so I always had a basic awareness of the doctrine of the Trinity. I knew that it was an important doctrine, that it set us apart from cults like the Jehovah&#x27;s Witnesses, but prior to reading this book, I had no idea how compelling and how beautiful our triune God really is. It would be impossible for me to overstate the impact of this book on my view of God.</p></div><div class=facts>Length: 144 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Why can we be saved? Because God is a Trinity. How are we able to live the Christian life? Through the Trinity. In this engaging book, Michael Reeves offers an introduction to Christianity and the Christian life that from start to finish is rooted in our triune God―Father, Son, and Spirit. Through the Trinity we understand not only the person and work of Christ but also prayer, the church, and every aspect of our faith. With wit and clarity, Reeves draws from church history down to the present, referencing a wide range of notable teachers and preachers. For over a decade, Delighting in the Trinity has provided a rich, enjoyable portrait of basic Christian beliefs, opening up the profound and life-changing truths of our faith. It is now part of the IVP Signature Collection, which features special editions of iconic books in celebration of the seventy-fifth anniversary of InterVarsity Press.</p></details><div class="onsite"><a href="small-groups.html#knowing-god">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.gracebooks.com/delighting-in-the-trinity.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/knowledge-of-the-holy.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">4. The Knowledge of the Holy</div><div class="a">A. W. Tozer</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> I first read this book in 1997 when I was in college. Nearly 30 years later, this short book continues to shape my thinking about the character and nature of God.</p></div><div class=facts>Length: 128 Pages</div><details class="bigidea"><summary>The big idea</summary><p>The Knowledge of the Holy by beloved evangelical author and Christian mystic A.W. Tozer illuminates God’s attributes—from wisdom, to grace, to mercy—and in doing so, attempts to restore the majesty and wonder of God in the hearts and minds of all Christians. Informative as well as inspirational, The Knowledge of the Holy returns the towering Christian concept of God to the center of the religious mind, fostering a renewed appreciation of the magnitude of God’s glory.</p></details><div class="onsite"><a href="small-groups.html#knowing-god">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.gracebooks.com/knowledge-of-the-holy.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/rescuing-the-gospel.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">5. Rescuing the Gospel</div><div class="a">Erwin Lutzer</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> The famous historian Philip Schaff wrote, &quot;The Reformation of the 16th Century is, next to the introduction of Christianity, the greatest even in history.&quot; Rescuing the Gospel does an outstanding job of succinctly telling the story of the reformation in a way that any reader can benefit from.</p></div><div class=facts>Audience: General · Length: 224 Pages</div><details class="bigidea"><summary>The big idea</summary><p>The Reformation unfolded in the cathedrals and town squares of Europe--in Wittenberg, Worms, Rome, Geneva, and Zurich--and it is a stirring story of courage and cowardice, of betrayal and faith. The story begins with the Catholic Church and its desperate need for reform. The dramatic events that followed are traced from John Wycliffe in England, to the burning of John Hus at the stake in Prague, to the rampant sale of indulgences in the cities and towns of Germany, to Martin Luther nailing the Ninety-Five Theses to the door of the Castle Church in 1517, to John Calvin&#x27;s reform of Geneva.</p></details><div class="onsite"><a href="small-groups.html#doctrine">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=Rescuing+the+Gospel+Erwin+Lutzer" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><div class="cover blank" aria-hidden="true"></div><div class="item-main"><div class="t">6. The Lost Letters of Pergamum</div><div class="a">Bruce Longenecker</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is a fascinating little book, which introduces you to the world of the first century through a creative narrative. I loved it!!!</p></div><div class=facts>Audience: General · Length: 208 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Transported two thousand years into the past, readers are introduced to Antipas, a Roman civic leader who has encountered the writings of the biblical author Luke. Luke&#x27;s history sparks Antipas&#x27;s interest, and they begin corresponding. While the account is fictional, the author is a highly respected New Testament scholar who weaves reliable historical information into a fascinating story, offering a fresh, engaging, and creative way to learn about the New Testament world.</p></details><a class="get" href="https://www.amazon.com/Lost-Letters-Pergamum-Story-Testament/dp/0801097967/ref=sr_1_1?crid=HABFHU6TYLH2&amp;keywords=the+lost+letters+of+pergamum&amp;qid=1693269552&amp;sprefix=the+lost+letters%2Caps%2C166&amp;sr=8-1" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/systematic-theology.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">7. Systematic Theology</div><div class="a">Wayne Grudem</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> Every Christian should own a &quot;Systematic Theology&quot; for reference. The brilliance of a &quot;systematic theology&quot; is the ability to look up any subject in theology (i.e. angels, the trinity, heaven, hell, etc.) and find everything that the Bible teaches about that subject. For 25 years Wayne Grudem&#x27;s Systematic Theology has served as the standard systematic theology for evangelical Christians. While I don&#x27;t necessarily agree with everything Grudem says (i.e. his position on the age of the earth and charismatic gifts), this is still a MUST HAVE resource for every Christian.</p></div><div class=facts>Audience: General · Length: 1,616 pages</div><details class="bigidea"><summary>The big idea</summary><p>This new edition of Systematic Theology by Wayne Grudem may be the most important resource you can own for helping you understand Scripture and grow as a Christian. The most widely used resource of the last 25 years in its area, Systematic Theology by Wayne Grudem has been thoroughly revised and expanded (all 57 chapters) for the first time while retaining the features that have made it the standard in its field: clear explanations, an emphasis on each doctrine&#x27;s scriptural basis, and practical applications to daily life.Part of the brilliance of Systematic Theology over the years has been its simplicity and ease of use. Each chapter follows the same structure. First, there is discussion of the doctrine being considered, such as justification or the Trinity or the deity of Christ. An explanation of that doctrine&#x27;s biblical support and possible objections follow. Personal application and key terms to know for personal growth are then provided. Chapters also include a Scripture memory passage, references to other literature on the topic, and suggested hymns and worship songs. If you are someone who thinks theology is hard to understand or boring, then this new edition of Systematic Theology will likely change your mind.</p></details><div class="onsite"><a href="small-groups.html#doctrine">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.gracebooks.com/systematic-theology-expanded-edition.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+    </ul>
+  </section>
+
+  <section class="group" id="christian-living">
+    <h2>Christian Living</h2>
+    <ul class="items">
+      <li class="entry"><img class="cover" src="media/covers/slave.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">8. Slave</div><div class="a">John MacArthur</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> I still remember John MacArthur preaching the sermon that eventually turned into this book, it was nothing less than electrifying. There have been precious few books that have had the same impact on my heart that this book has. I think that&#x27;s because it has been so instrumental in helping me understand my fundamental identity as a Christian to be a slave of Christ. I highly recommend it!</p></div><div class=facts>Audience: General · Length: 288 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Centuries ago, English translators perpetrated a fraud in the New Testament, and it’s been purposely hidden and covered up ever since. Your own Bible is probably included in the cover-up! In this book, John MacArthur unveils the essential and clarifying revelation that may be keeping you from a fulfilling―and correct―relationship with God. It’s powerful. It’s controversial. And with new eyes you’ll see the riches of your salvation in a radically new way.</p></details><div class="onsite"><a href="small-groups.html#gospel-cross">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.gracebooks.com/slave.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/trusting-god.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">9. Trusting God</div><div class="a">Jerry Bridges</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This was one of the first Jerry Bridges books that I read and WOW!!! Bridges writing style is unmistakably clear and his content is profoundly helpful. Every Christian should read this book!</p></div><div class=facts>Audience: General · Length: 368 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Many of us have asked these questions when life hits us hard. When our circumstances defy explanation, it is difficult to untangle our emotions from the truth. Before long, we feel confused and frustrated. We doubt His care for us. We wonder how He could allow these circumstances at all, or if He is really in control. Explore the scope of God’s care and control over nations, nature, and the tiny details of your life. You’ll find yourself trusting Him more completely―even when life hurts.</p></details><div class="onsite"><a href="small-groups.html#holiness">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.gracebooks.com/trusting-god.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/praying-life.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">10. A Praying Life</div><div class="a">Paul Miller</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is one of the best books that I have ever read on the discipline of prayer. Paul Miller takes his readers deep into the heart of a God who delights in listening to his people&#x27;s prayers, and who invites them to come as they are and to simply pray.</p></div><div class=facts>Audience: General · Length: 304 Pages</div><details class="bigidea"><summary>The big idea</summary><p>A Praying Life has encouraged thousands of Christians to pursue a vibrant prayer life full of joy and power. A life of prayer invites you to a life of connection to God. When Jesus describes the intimacy that He seeks with us, He talks about joining us for dinner (Revelation 3:20). This book reminds readers that prayer is simply making conversation with God a rhythm of life.</p></details><div class="onsite"><a href="small-groups.html#prayer">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.gracebooks.com/a-praying-life.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/gentle-and-lowly.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">11. Gentle and Lowly</div><div class="a">Dane Ortlund</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is simply one of the most moving books that I have ever read. Every page is filled with encouragement as the author takes us right into the very heart of Christ for his people.</p></div><div class=facts>Audience: General · Length: 224 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Christians know what Jesus Christ has done—but who is he? What is his deepest heart for his people, weary and faltering on their journey toward heaven? Jesus said he is “gentle and lowly in heart.” This book reflects on these words, opening up a neglected yet central truth about who he is for sinners and sufferers today.</p></details><div class="onsite"><a href="small-groups.html#gospel-cross">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.gracebooks.com/gentle-and-lowly-the-heart-of-christ-for-sinners-a.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/screwtape-letters.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">12. The Screwtape Letters</div><div class="a">C. S. Lewis</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is a must-read book for any Christian battling against temptation. Lewis does a masterful job of describing the process of sin and temptation, from the devil&#x27;s perspective. The book is filled with insights into the human condition, and the battle with sin that rages inside of each of us.</p></div><div class=facts>Audience: General · Length: 224 Pages</div><details class="bigidea"><summary>The big idea</summary><p>The Screwtape Letters by C.S. Lewis is a classic masterpiece of religious satire that entertains readers with its sly and ironic portrayal of human life and foibles from the vantage point of Screwtape, a highly placed assistant to &quot;Our Father Below.&quot; At once wildly comic, deadly serious, and strikingly original, C.S. Lewis&#x27;s The Screwtape Letters is the most engaging account of temptation—and triumph over it—ever written.</p></details><div class="onsite"><a href="small-groups.html#classics">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=The+Screwtape+Letters+C.+S.+Lewis" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/pilgrims-progress.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">13. The Pilgrim&#x27;s Progress</div><div class="a">John Bunyan</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> For hundreds of years Pilgrim&#x27;s Progress has ministered to the hearts of God&#x27;s people as they make their way to the cellesitial city. The book is filled with helpful instruction, insights, and encouragements for pilgrims on the narrow way.</p></div><div class=facts>Audience: General · Length: 236 Pages</div><details class="bigidea"><summary>The big idea</summary><p>The story chronicles the epic adventure of a man named Christian who leaves his home in the City of Destruction and begins a life-long quest to the Celestial City. Set against the backdrop of a hazardous journey, this powerful drama unfolds as Christian’s adventures lead him into fascinating lands and encounters with interesting people who either help or hinder his progress along a narrow way. With a gallery of memorable characters and visits to colorful places, Bunyan’s allegorical narrative describes one man&#x27;s extraordinary adventure on his journey to faith.</p></details><div class="onsite"><a href="small-groups.html#classics">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.gracebooks.com/the-pilgrims-progress-legacy-edition.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+    </ul>
+  </section>
+
+  <section class="group" id="biographies">
+    <h2>Biographies</h2>
+    <ul class="items">
+      <li class="entry"><img class="cover" src="media/covers/hiding-place.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">14. The Hiding Place</div><div class="a">Corrie ten Boom</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is probably the most significant Christian biography of the 20th Century. Corrie&#x27;s simple testimony to faith in God, the beauty of the gospel, and God&#x27;s heart for the least of these, continues to resonate with readers today. I&#x27;m embarrassed to say that I did not read The Hiding Place &#x27;til I was in my 40&#x27;s. I wish that I had read it much sooner.</p></div><div class=facts>Audience: General · Length: 272 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Corrie ten Boom was a Dutch watchmaker who became a heroine of the Resistance, a survivor of Hitler&#x27;s concentration camps, and one of the most remarkable evangelists of the twentieth century. In World War II she and her family risked their lives to help Jews and underground workers escape from the Nazis, and for their work they were tested in the infamous Nazi death camps. Only Corrie among her family survived to tell the story of how faith ultimately triumphs over evil.</p></details><div class="onsite"><a href="small-groups.html#missions">Recommended on Small Groups &amp; Adult Bible Study →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=The+Hiding+Place+Corrie+ten+Boom" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/seeking-allah-finding-jesus.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">15. Seeking Allah, Finding Jesus</div><div class="a">Nabeel Qureshi</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is one of the best books that I have ever read for sharing the gospel with Muslims, and for a general defense of the Christian faith. It is nothing short of outstanding!!!</p></div><div class=facts>Audience: General · Length: 369 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Providing an intimate view into a loving Muslim home, Qureshi shares how he developed a passion for Islam before discovering, almost against his will, evidence that Jesus rose from the dead and claimed to be God. Unable to deny the arguments but not wanting to deny his family, Qureshi struggled with an inner turmoil that will challenge Christians, Muslims, and all those who are interested in two of the world&#x27;s greatest religions and the quest for truth.</p></details><div class="onsite"><a href="youth-ministry.html#students">Recommended on Youth Ministry →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=Seeking+Allah%2C+Finding+Jesus+Nabeel+Qureshi" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/secret-thoughts-of-an-unlikely-convert.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">16. The Secret Thoughts of an Unlikely Convert</div><div class="a">Rosaria Butterfield</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> How did an entrenched, liberal, lesbian, college professor get saved, marry a pastor, and ultimately become a homeschool mom? Read this excellent book to find out.</p></div><div class=facts>Audience: General · Length: 169 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Rosaria, by the standards of many, was living a very good life. She had a tenured position at a large university in a field for which she cared deeply. She owned two homes with her partner, in which they provided hospitality to students and activists that were looking to make a difference in the world. There, her partner rehabilitated abandoned and abused dogs. In the community, Rosaria was involved in volunteer work. At the university, she was a respected advisor of students and her department&#x27;s curriculum. Then, in her late 30s, Rosaria encountered something that turned her world upside down-the idea that Christianity, a religion that she had regarded as problematic and sometimes downright damaging, might be right about who God was, an idea that flew in the face of the people and causes that she most loved.</p></details><div class="onsite"><a href="personal-growth-counseling.html#identity">Recommended on Personal Growth &amp; Counseling →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=The+Secret+Thoughts+of+an+Unlikely+Convert+Rosaria+Butterfield" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/unveiling-grace.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">17. Unveiling Grace</div><div class="a">Wilder</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> How did a committed Mormon professor at BYU, come to faith in Christ? Read this outstanding book and find out.</p></div><div class=facts>Audience: General · Length: 349 Pages</div><details class="bigidea"><summary>The big idea</summary><p>From a rare insider&#x27;s point of view, Unveiling Grace looks at how Latter-day Saints are &#x27;wooing our country&#x27; with their religion, lifestyle, and culture. It is also a gripping story of how an entire family, deeply enmeshed in Mormonism, found their way out and what they can tell others about their lives as faithful Mormons.</p></details><a class="get" href="https://www.amazon.com/Unveiling-Grace-Story-Mormon-Church-ebook/dp/B00BW293DA/ref=sr_1_1?crid=O60XEFV06301&amp;keywords=unveiling+grace&amp;qid=1693332141&amp;s=digital-text&amp;sprefix=unveiling+grace%2Cdigital-text%2C194&amp;sr=1-1" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><div class="cover blank" aria-hidden="true"></div><div class="item-main"><div class="t">18. Abandoned to God</div><div class="a">McCasland</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> Most Christians have heard, or read parts of, My Utmost for His Highest; but very few know much about it&#x27;s author, Oswald Chambers. My grandmother gave me this book, Abandoned to God, when I was a teenager. The story of Oswald Chambers has ministered to me ever since. I trust it will be a tremendous blessing to you as well.</p></div><div class=facts>Audience: General · Length: 414 Pages</div><details class="bigidea"><summary>The big idea</summary><p>In Oswald Chambers—Abandoned to God, you trace the life of this servant of God from his boyhood home in Scotland through an astounding journey of faith and trust in God&#x27;s provision. From the United Kingdom, the United States, Japan, and ultimately to a YMCA training camp in Egypt during World War I, you&#x27;ll find Chambers to be a man utterly devoted to God, His Word, and to sharing the timeless wisdom of the Bible with others.</p></details><a class="get" href="https://www.amazon.com/Oswald-Chambers-Abandoned-Author-Highest-ebook/dp/B004CFB7XS/ref=sr_1_1?crid=2R0L6GVNJ3KAF&amp;keywords=abandoned+to+god&amp;qid=1693333006&amp;s=digital-text&amp;sprefix=abandoned+to+go%2Cdigital-text%2C244&amp;sr=1-1" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/here-i-stand.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">19. Here I Stand</div><div class="a">Bainton</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is the definitive biography of the great reformer Martin Luther. It&#x27;s filled with stirring accounts of his life, and the story of the reformation. If you&#x27;ve ever wondered who Martin Luther really was, this book is a great place to start learning about this remarkable man.</p></div><div class=facts>Audience: General · Length: 466 Pages</div><details class="bigidea"><summary>The big idea</summary><p>The Reformation of the sixteenth century was a vast and complicated movement. It involved kings and peasants, cardinals and country priests, monks and merchants. It spread from one end of Europe to the other, and manifested itself in widely differing forms. Yet in spite of its diverse and complex character, to start to understand the Reformation you need know only one name: Martin Luther. Roland Bainton’s Here I Stand: A Life of Martin Luther remains the definitive introduction to the great Reformer and is essential reading for anyone seeking to understand this towering historical figure.</p></details><a class="get" href="https://www.amazon.com/Here-Stand-Life-Martin-Luther-ebook/dp/B00E80Q6X8/ref=sr_1_1?crid=3AVVZS69BDBT7&amp;keywords=here+i+stand&amp;qid=1693337450&amp;s=digital-text&amp;sprefix=Here+i%2Cdigital-text%2C235&amp;sr=1-1" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/hudson-taylor-and-maria.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">20. Hudson Taylor &amp; Maria</div><div class="a">Pollock</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> Many Christians have heard of Hudson Taylor, but very few know the story of his first wife (Maria), who died on the mission field. This book provides a helpful introduction to Taylor&#x27;s life, along with an intimate account of the love-story between he and Maria.</p></div><div class=facts>Audience: General · Length: 216 Pages</div><details class="bigidea"><summary>The big idea</summary><p>There are few love stories as enchanting as that of Hudson Taylor, the pioneering missionary, and Maria Dyer. Their relationship and short marriage flourished in the bitterest of circumstances because their lives were firmly rooted in their devotion to God, as well as to each other. They were a perfect match, (though not perfect people), a couple who show us how to share our lives at the deepest level. John Pollock draws his material extensively from original letters and papers. What unfolds is a picture of courage and adventure in Imperial China.</p></details><a class="get" href="https://www.amazon.com/Hudson-Taylor-Maria-Match-Heaven-ebook/dp/B01BYFBSAA/ref=sr_1_1?crid=2NTAJC7K9SIW5&amp;keywords=hudson+taylor+and+maria&amp;qid=1693337496&amp;s=digital-text&amp;sprefix=hudson+taylor+and+mari%2Cdigital-text%2C192&amp;sr=1-1" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/bonhoeffer.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">21. Bonhoeffer</div><div class="a">Metaxas</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> Bonhoeffer is an admittedly confusing character from church history, but his story is nothing short of riveting. Eric Metaxas has done a masterful job of telling that story, as he draws out lessons from the life of this fascinating man.</p></div><div class=facts>Audience: General · Length: 640 Pages</div><details class="bigidea"><summary>The big idea</summary><p>As Adolf Hitler and the Nazis seduced a nation, bullied a continent, and attempted to exterminate the Jews of Europe, a small number of dissidents and saboteurs worked to dismantle the Third Reich from the inside. One of these was Dietrich Bonhoeffer, a pastor and author. In this New York Times bestselling biography, Eric Metaxas takes both strands of Bonhoeffer&#x27;s life--the theologian and the spy--and draws them together to tell a searing story of incredible moral courage in the face of monstrous evil.</p></details><a class="get" href="https://www.amazon.com/Bonhoeffer-Pastor-Martyr-Prophet-Spy/dp/1400226465/ref=sr_1_1?crid=1UADYMKAMNZ9H&amp;keywords=metaxas+bonhoeffer&amp;qid=1693341312&amp;s=books&amp;sprefix=metaxas+bonhoffe%2Cstripbooks%2C248&amp;sr=1-1" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/amazing-grace.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">22. Amazing Grace: William Wilberforce</div><div class="a">Metaxas</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is another outstanding biography from Eric Metaxas, this time on the life of William Wilberforce. Many American Christians are aware of the struggle to end slavery in the United States, but fewer are aware of the herculean efforts that were necessary to stop the slave-trade in Brittain or the Christian conviction of the man who fought to make it possible. This book will stir your heart and encourage your faith to do great things for God.</p></div><div class=facts>Audience: General · Length: 309 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Amazing Grace tells the story of the remarkable life of the British abolitionist William Wilberforce (1759-1833). This accessible biography chronicles Wilberforce&#x27;s extraordinary role as a human rights activist, cultural reformer, and member of Parliament. At the center of this heroic life was a passionate 20-year fight to abolish the British slave trade, a battle Wilberforce won in 1807, as well as efforts to abolish slavery itself in the British colonies, a victory achieved just three days before his death in 1833.</p></details><a class="get" href="https://www.amazon.com/Amazing-Grace-William-Wilberforce-Campaign-ebook/dp/B000RO9VH2/ref=tmm_kin_swatch_0?_encoding=UTF8&amp;qid=1693337683&amp;sr=1-1" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+    </ul>
+  </section>
+
+  <section class="group" id="family-parenting-marriage">
+    <h2>Family / Parenting / Marriage</h2>
+    <ul class="items">
+      <li class="entry"><img class="cover" src="media/covers/disciplines-of-a-godly-family.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">23. Disciplines of a Godly Family</div><div class="a">Kent &amp; Barbara Hughes</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is pretty much the best book you could possibly read on building a Christian family. Kent &amp; Barbara Hughes do a great job of pulling back the curtain on their own family life, and encouraging young families to be intentional as they raise their children in the fear and admonition of the Lord.</p></div><div class=facts>Audience: General · Length: 259 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Disciplines of a Godly Family covers such topics as establishing a solid family heritage, promoting affection between family members, encouraging godliness in children, using appropriate discipline, and helping children cultivate enriching lifelong habits. The Hugheses also offer tips for fun and affordable family vacations, creating family traditions, and starting a prayer notebook. They even give us a suggested list of books and videos that should be in every family&#x27;s library.</p></details><div class="onsite"><a href="marriage-family.html#family-worship">Recommended on Marriage &amp; Family →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=Disciplines+of+a+Godly+Family+Kent+%26+Barbara+Hughes" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/shepherding-a-childs-heart.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">24. Shepherding a Child&#x27;s Heart</div><div class="a">Tedd Tripp</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is the single best book you can read for the early years of parenting. Amy and I have been tremendously blessed by this book.</p></div><div class=facts>Audience: General · Length: 247 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Shepherding a Child&#x27;s Heart is about how to speak to the heart of your child. The things your child does and says flow from the heart. Luke 6:45 puts it this way: &quot;...out of the overflow of the heart the mouth speaks.&quot; Written for parents with children of any age, this insightful book provides perspectives and procedures for shepherding your child&#x27;s heart into the paths of life.</p></details><div class="onsite"><a href="marriage-family.html#young-children">Recommended on Marriage &amp; Family →</a></div><a class="get" href="https://www.gracebooks.com/shepherding-a-childs-heart-2nd-edition.html" target="_blank" rel="noopener">Get it at Grace Books →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/age-of-opportunity.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">25. Age of Opportunity</div><div class="a">Paul David Tripp</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This is the single best book you could read about parenting through the teenage years!</p></div><div class=facts>Audience: General · Length: 256 pages</div><details class="bigidea"><summary>The big idea</summary><p>For a parent, the teen years are years of unprecedented opportunity—years of penetrating questions and exciting new discussions, years that open the door to a teen’s heart. In this wise and hopeful book, Paul Tripp shows parents how to connect with their children as never before, drawing on practical strategies shaped by God’s Word.</p></details><div class="onsite"><a href="marriage-family.html#teens">Recommended on Marriage &amp; Family →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=Age+of+Opportunity+Paul+David+Tripp" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/when-sinners-say-i-do.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">26. When Sinners Say &quot;I Do&quot;</div><div class="a">Dave Harvey</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> I&#x27;ve read more marriage books that I can count over the course of my ministry. This is BY FAR the best one I have ever read. Every married couple should read this book!</p></div><div class=facts>Audience: General · Length: 190 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Marriage is the union of two people who arrive at the altar toting some surprisingly large luggage. Often it gets opened right there on the honeymoon, sometimes it waits for the week after. The Bible calls it sin and understanding its influence can make all the difference for a man and woman who are building a life together. When Sinners Say &quot;I Do&quot; is about encountering the life-transforming power of the gospel in the unpredictable journey of marriage.</p></details><div class="onsite"><a href="marriage-family.html#marriage">Recommended on Marriage &amp; Family →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=When+Sinners+Say+%22I+Do%22+Dave+Harvey" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+    </ul>
+  </section>
+
+  <section class="group" id="fiction">
+    <h2>Fiction</h2>
+    <ul class="items">
+      <li class="entry"><img class="cover" src="media/covers/christmas-carol.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">27. A Christmas Carol: Reader&#x27;s Edition</div><div class="a">Charles Dickens · edited &amp; abridged by Drew Buell · Cool Publishers</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> Ever since I first watched the Disney version of A Christmas Carol as a child, I’ve been captivated by this timeless story. Through the years, I’ve read Dickens’ original and even prepared my own abridged reader’s edition, yet I never tire of Scrooge’s unforgettable night with the spirits. It’s a story that warms the heart, stirs the conscience, and points us toward the true spirit of Christmas. This is a book worth revisiting year after year.</p></div><div class=facts>Audience: General · Length: 126 pages</div><details class="bigidea"><summary>The big idea</summary><p>Charles Dickens&#x27; A Christmas Carol has delighted readers for nearly 170 years. This edited and abridged version has been produced in the hopes that it will encourage many families to revisit this beloved Christmas story.</p></details><div class="onsite"><a href="marriage-family.html#read-aloud">Recommended on Marriage &amp; Family →</a></div><a class="get" href="https://coolpublishers.com/" target="_blank" rel="noopener">From Cool Publishers →</a></div><div class="item-side"></div></li>
+      <li class="entry"><div class="cover blank" aria-hidden="true"></div><div class="item-main"><div class="t">28. The Death of Ivan Ilyich</div><div class="a">Leo Tolstoy</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> This brief yet haunting story delivers a powerful meditation on mortality, meaning, and the emptiness of self-centered living. Tolstoy compels the reader to examine what truly matters before it’s too late. Few books so short leave such a lasting impression.</p></div><div class=facts>Audience: General · Length: 93 Pages</div><details class="bigidea"><summary>The big idea</summary><p>“The Death of Ivan Ilyich” is a tale revolving around a man in his 40s who has spent his entire life climbing the social ladder in Russia. Barely tolerant of his wife and generally indifferent to the other people around him, Ivan has a minor accident hanging curtains in a new apartment that proves to be a terminal injury. As his life slowly and painfully spirals inexorably toward death, Ivan struggles immensely against what he perceives to be an unfair fate. Only in the end does he see how he might have lived differently and authentically.</p></details><a class="get" href="https://www.amazon.com/Death-Ivan-Ilyich-Leo-Tolstoy-ebook/dp/B09NJZZCCP/ref=sr_1_2_sspa?crid=HNY6OCFZU8P2&amp;keywords=the+death+of+ivan+ilyich%2C+by+tolstoy&amp;qid=1693338114&amp;s=books&amp;sprefix=the+death+of+ivan%2Cstripbooks%2C290&amp;sr=1-2-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;psc=1" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/hobbit.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">29. The Hobbit</div><div class="a">J. R. R. Tolkien</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> Tolkien&#x27;s tale of an unlikely hero is a delight from beginning to end. Bilbo&#x27;s journey from the comfort of Bag End to the Lonely Mountain is full of courage and humor. It&#x27;s also full of quiet lessons about greed, friendship, and the providence that guides even the smallest of people. This is a wonderful book to read aloud as a family.</p></div><div class=facts>Audience: General · Length: 320 Pages</div><details class="bigidea"><summary>The big idea</summary><p>Set in the imaginary world of Middle-earth, at once a classic myth and a modern fairy tale, J.R.R. Tolkien&#x27;s The Hobbit is one of literature&#x27;s most enduring and well-loved novels. Bilbo Baggins is a hobbit who enjoys a comfortable, unambitious life, rarely traveling any farther than his pantry or cellar. But his contentment is disturbed when the wizard Gandalf and a company of dwarves arrive on his doorstep one day to whisk him away on an adventure. They have launched a plot to raid the treasure hoard guarded by Smaug the Magnificent, a large and very dangerous dragon.</p></details><div class="onsite"><a href="marriage-family.html#read-aloud">Recommended on Marriage &amp; Family →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=The+Hobbit+J.+R.+R.+Tolkien" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><div class="cover blank" aria-hidden="true"></div><div class="item-main"><div class="t">30. The Lord of the Rings</div><div class="a">J. R. R. Tolkien</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> The Lord of the Rings is one of the great works of literature of the twentieth century. Tolkien was a devout Christian, and his story is saturated with biblical themes. It shows the corrupting power of sin, the necessity of sacrifice, the triumph of humility over pride, and a hope that refuses to die even in the darkest hour. It&#x27;s a long read, but every page is worth it.</p></div><div class=facts>Audience: General · Length: 1536 Pages</div><details class="bigidea"><summary>The big idea</summary><p>J.R.R. Tolkien’s classic fantasy has accumulated worldwide acclaim as the greatest adventure tale ever written. No other writer has created a world as distinct as Middle-earth, complete with its own geography, history, languages, and legends. And no one has created characters as endearing as Tolkien’s large-hearted, hairy-footed hobbits.</p></details><a class="get" href="https://www.amazon.com/Lord-Rings-Boxed-Set/dp/0358439191/ref=sr_1_2?crid=679QQONWXI4R&amp;keywords=lord+of+the+rings&amp;qid=1693346528&amp;s=books&amp;sprefix=lord+of+the+rin%2Cstripbooks%2C264&amp;sr=1-2" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+      <li class="entry"><img class="cover" src="media/covers/chronicles-of-narnia.jpg" alt="" loading="lazy" width="56" height="84"><div class="item-main"><div class="t">31. The Chronicles of Narnia</div><div class="a">C. S. Lewis</div><div class="review-thoughts"><p><span class="lbl">Drew&rsquo;s Thoughts:</span> C. S. Lewis wrote these stories for children, but they have blessed readers of every age. Through Aslan, Lewis paints an unforgettable picture of the majesty, goodness, and sacrificial love of Christ. Few books have done more to capture the imagination of Christian families. These are books to read again and again.</p></div><div class=facts>Audience: General · Length: 1662 Pages</div><details class="bigidea"><summary>The big idea</summary><p>C. S. Lewis&#x27;s The Chronicles of Narnia has captivated readers of all ages for over sixty years, enchanting them with fantastical talking creatures, epic battles between good and evil, and magical doorways into new lands.</p></details><div class="onsite"><a href="marriage-family.html#read-aloud">Recommended on Marriage &amp; Family →</a></div><a class="get" href="https://www.christianbook.com/apps/search?Ntt=The+Chronicles+of+Narnia+C.+S.+Lewis" target="_blank" rel="noopener">Find it →</a></div><div class="item-side"></div></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wide">
+    <div class="cols">
+      <div>
+        <img class="logo" src="media/brand/logo-white.png" alt="Cool Community Church" width="120" height="89">
+        <h3>Visit</h3>
+        <p>Sundays at 10:30 am<br>863 Cave Valley Rd<br>Cool, CA 95614</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+15308854385">(530) 885-4385</a></li>
+          <li><a href="mailto:info@coolchurch.org">info@coolchurch.org</a></li>
+          <li>Office: Mon–Thu, 10 am–4 pm</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="marriage-family.html">Marriage &amp; Family</a></li>
+          <li><a href="small-groups.html">Small Groups &amp; Adult Bible Study</a></li>
+          <li><a href="childrens-ministry.html">Children's Ministry</a></li>
+          <li><a href="youth-ministry.html">Youth Ministry</a></li>
+          <li><a href="mens-womens-ministry.html">Men's &amp; Women's Ministry</a></li>
+          <li><a href="personal-growth-counseling.html">Personal Growth &amp; Counseling</a></li>
+          <li><a href="elders-leaders.html">Elders &amp; Leaders</a></li>
+          <li><a href="./">Online Resources</a></li>
+          <li><a href="books.html">All books &amp; studies</a></li>
+          <li><a href="top-30.html">Pastor Drew&rsquo;s Top 30</a></li>
+          <li><a href="reviews.html">Book reviews</a></li>
+          <li><a href="topics.html">Browse by topic</a></li>
+          <li><a href="how-we-choose.html">How we choose</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Church</h3>
+        <ul>
+          <li><a href="https://coolcommunitychurch.github.io/coolchurch-website/about.html">About</a></li>
+          <li><a href="https://coolcommunitychurch.github.io/coolchurch-website/sermons.html">Sermons</a></li>
+          <li><a href="https://coolcommunitychurch.github.io/coolchurch-website/visit.html">Plan Your Visit</a></li>
+          <li><a href="https://coolcommunitychurch.github.io/coolchurch-website/crossroads.html">Crossroads Counseling</a></li>
+          <li><a href="https://subsplash.com/coolcommunitychurch/app" target="_blank" rel="noopener">Get the app</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Cool Community Church · Recommended resources, updated November 2026</p>
+  </div>
+</footer>
+</body>
+</html>
